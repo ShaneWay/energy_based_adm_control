@@ -1,0 +1,69 @@
+# ==========================================
+# Dimensions Configuration
+# ==========================================
+num_dof: 7          # Actual joint degrees of freedom of the robot (7-DOF)
+task_dof: 6         # Task space degrees of freedom (6D: 3D position + 3D orientation)
+
+# ==========================================
+# Basic Robot Parameters
+# ==========================================
+dt: 0.001           # Hardware control loop period (1ms = 0.001s)
+run_time: 5.0       # Total execution time [s]
+urdf_path: "../urdf/GEN3_URDF_V12.urdf" # Path to the robot URDF file
+ee_frame_name: "EndEffector_Link"
+
+# ==========================================
+# Task Control Targets
+# ==========================================
+# The target_x dimension must match task_dof (6 elements here: x, y, z, roll, pitch, yaw)
+target_x: [0.5, 0.1, 0.4, 179.978, -0.026, 179.977]
+traj_duration: 4.5  # Trajectory interpolation duration [s]
+
+# ==========================================
+# Impedance Control Physical Parameters
+# ==========================================
+
+# Joint space mass/inertia matrix M (7x7 = 49 elements, row-major)
+# Matches the num_dof of the robot.
+M_matrix: [
+  1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+  0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+  0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0,
+  0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0,
+  0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0,
+  0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0,
+  0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0
+]
+
+# Task space virtual stiffness matrix K_T (6x6 = 36 elements, row-major)
+# Matches the task_dof. Higher diagonal values represent stiffer virtual springs.
+K_T_matrix: [
+  150.0,   0.0,   0.0,   0.0,   0.0,   0.0,
+    0.0, 150.0,   0.0,   0.0,   0.0,   0.0,
+    0.0,   0.0, 150.0,   0.0,   0.0,   0.0,
+    0.0,   0.0,   0.0,  15.0,   0.0,   0.0,
+    0.0,   0.0,   0.0,   0.0,  15.0,   0.0,
+    0.0,   0.0,   0.0,   0.0,   0.0,  15.0
+]
+
+# Joint space initial damping matrix B_init (7x7 = 49 elements, row-major)
+# Matches the num_dof of the robot.
+B_init_matrix: [
+  24.0,  0.0,  0.0,  0.0,  0.0,  0.0,
+   0.0, 24.0,  0.0,  0.0,  0.0,  0.0,
+   0.0,  0.0, 24.0,  0.0,  0.0,  0.0,
+   0.0,  0.0,  0.0,  7.0,  0.0,  0.0,
+   0.0,  0.0,  0.0,  0.0,  7.0,  0.0,
+   0.0,  0.0,  0.0,  0.0,  0.0,  7.0
+]
+
+# ==========================================
+# Energy Tank Parameters
+# ==========================================
+energy_tank:
+  E_total_max: 0.7         # Maximum allowed total system energy (\bar{E}_{total})
+  P_motion_max: 0.5        # Maximum allowed robot motion power (\bar{P}_{motion})
+  E_tank_max: 5.0          # Tank upper limit (\bar{E}_{tank})
+  E_tank_min: 0.5          # Tank lower limit (\underline{E}_{tank})
+  P_tank_min: -0.175       # Max negative power extracted to the tank (\underline{P}_{tank})
+  E_tank_initial: 3.0      # Initial energy stored in the tank
